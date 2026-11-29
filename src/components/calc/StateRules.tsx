@@ -27,7 +27,7 @@ export default function StateRules({ state: s0 = 'Washington', idPrefix = 'sr', 
   const tech = st?.techRequired ? st : null;
   return (
     <div data-chrome className="not-prose grid gap-5 lg:grid-cols-[minmax(0,1fr)_290px]">
-      <form className="space-y-3" onSubmit={(e) => e.preventDefault()} {...(secondary ? { 'data-simulateur-secondaire': '' } : {})}>
+      <form className="space-y-3 lg:self-start lg:[@media(min-height:700px)]:sticky lg:[@media(min-height:700px)]:top-24" onSubmit={(e) => e.preventDefault()} {...(secondary ? { 'data-simulateur-secondaire': '' } : {})}>
         <SelectField id={`${idPrefix}-state`} label="State or district where you will work" value={name} onChange={setName} options={ALL.map((n) => ({ value: n, label: n }))} />
         <table className="w-full text-sm"><tbody className="divide-y divide-navy-200">
           <tr><td className="py-2 pr-3 text-navy-600">Behavior analyst licensure law</td><td className="py-2 text-navy-900">{lic ? `Yes, since ${lic[1]}` : 'None listed by the BACB'}</td></tr>

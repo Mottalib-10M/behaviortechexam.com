@@ -38,6 +38,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 @media (max-width: 767px) {
   main :not(.overflow-x-auto) > table, .overflow-x-auto { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   main :not(.overflow-x-auto) > table { display: block; }
+  /* tableaux de résultat des simulateurs : cellules qui passent à la ligne, jamais de débordement ; en bloc, leurs filets s'arrêtaient au milieu de la carte */
+  main [data-chrome] table.w-full { display: table; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
 }
@@ -142,13 +144,17 @@ header nav [class~="bg-white"]:not(nav) a:hover, #mobile-menu a:hover, header na
 header nav img[src^="data:"], header nav img[src$="logo.svg"], header nav img[src$="favicon.svg"] { background: #fff; border-radius: 9px; padding: 3px; }
 .skip-link, a[href="#main-content"], a[href="#main"] { background: var(--charte-sombre) !important; color: #fff !important; }
 /* BANDEAU HÉROS PLEINE LARGEUR */
-main header[class^="mb-"] { border-image: linear-gradient(var(--charte-forte) 0 0) fill 0 / 0 / 1.25rem 100vmax 0; margin-bottom: 0 !important; padding: .5rem 0 1.5rem; }
-main header[class^="mb-"]:has(~ :is([data-outil], astro-island)) { border-image-outset: 1.25rem 100vmax 7rem; }
+/* Un seul conteneur peint [data-bandeau] (recette « bandeau unique ») : fil d'Ariane, titre, chapeau et simulateur ; avant, le fil d'Ariane restait sur un ruban clair au-dessus du bandeau et les blocs étaient peints un par un (border-image). */
+main [data-bandeau] { background: var(--charte-forte); }
+main [data-bandeau] > div { display: flow-root; }
+main [data-bandeau] header { margin-bottom: 0 !important; padding: .75rem 0 1.5rem; }
+main [data-bandeau] nav[aria-label] :is(a, span, li), main [data-bandeau] header :is(h1, p, a, span, time, li, strong, em, small) { color: #fff !important; }
+main [data-bandeau] nav[aria-label] a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+main [data-bandeau] [data-outil] { margin-bottom: 0 !important; padding-bottom: 2rem; }
+main [data-bandeau] [data-outil] .rechner-mini { margin-top: 0; margin-bottom: 0; }
 main header[class^="mb-"] :is(h1, p, a, span, time, li, strong, em) { color: #fff !important; }
 main header[class^="mb-"] h1 { letter-spacing: -0.02em; }
 main header[class^="mb-"] a { text-decoration-color: currentColor !important; text-decoration-thickness: 2px; }
-main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) { border-image: linear-gradient(var(--charte-forte) 0 0) fill 0 / 0 / 0 100vmax 7rem; margin-bottom: 0 !important; padding-bottom: 1.5rem; }
-main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)):is(p), main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) :is(p, label, span, li, strong, a:not([class*="bg-"])) { color: #fff !important; }
 main header[class^="mb-"] ~ :is([data-outil], astro-island):not(:is([data-outil], astro-island) ~ *) :is(.rechner, astro-island > div:first-child), main header[class^="mb-"] ~ [data-outil]:not(:is([data-outil], astro-island) ~ *) > div:first-child { background: #fff !important; border-top: 6px solid var(--charte-seconde) !important; }
 /* SECTIONS ALTERNÉES */
 main section:nth-of-type(odd):not(:has(h1)) { border-image: linear-gradient(#DFE4EA 0 0) fill 0 / 0 / 0 100vmax; padding-block: 1.75rem; }
@@ -183,12 +189,6 @@ main header[class^="mb-"] :is(div, p, span, label, small, time) { color: #fff !i
 footer [class~="bg-green-50"] { background: transparent !important; border-color: rgba(255,255,255,.4) !important; }
 main :is(p, li, td, .prose) a { text-underline-offset: 5px !important; }
 .skip-link:not(:focus), a[href="#main-content"]:not(:focus), a[href="#main"]:not(:focus) { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
-/* le bandeau porte aussi sa couleur en fond (lue par check-contraste ; border-image seul ne se lit pas dans le DOM) */
-main header[class^="mb-"], main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) { background-color: var(--charte-forte) !important; }
 /* carte du simulateur : marge intérieure (les libellés touchaient le bord) */
 main header[class^="mb-"] ~ [data-outil] > astro-island > div[data-chrome]:first-child { padding:1rem !important; }
-/* fil d'Ariane au-dessus du bandeau : sur le bandeau, en blanc, sans bande blanche */
-main > div:has(> nav[aria-label]):has(+ div > header > h1) { background:var(--charte-forte) !important; box-shadow:0 0 0 100vmax var(--charte-forte); clip-path:inset(0 -100vmax); padding-bottom:.25rem; }
-main > div:has(> nav[aria-label]):has(+ div > header > h1) :is(#_v3,a,span,li,time,p) { color:#FFFFFF !important; }
-main > div:has(> nav[aria-label]):has(+ div > header > h1) + div { padding-top:0 !important; }
 @media (min-width:768px) { main header[class^="mb-"] ~ [data-outil] > astro-island > div[data-chrome]:first-child { padding-top:.5rem !important; } }

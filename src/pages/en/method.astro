@@ -13,7 +13,7 @@ const s = (k: Parameters<typeof h.src>[0], t: string) => h.src(k, t);
 const rows = domainsOf('rbt').map((d) => [`${d.code}. ${d.name}`, d.items, h.num(h.inPool('rbt', d.code))]);
 ---
 <PageLayout title="Method: how the RBT practice questions and mocks are built" description="How we write questions from the public outline, draw and mark a 75-question mock, model readiness, and date every fee, deadline and state rule shown here." lang={lang} jsonLd={[articleSchema({ title: 'How the questions, mocks and fees are built', description: 'Method of Behavior Tech Exam', path: route('method', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path: route('method', lang) }])]} breadcrumbs={[{ label: 'Method' }]}>
-  <header class="mb-6"><p class="mb-1 text-xs font-semibold uppercase tracking-wide text-accent-600">Method</p><h1 class="mt-0 text-3xl font-bold text-navy-900 md:text-4xl">How the questions, mocks and fees are built</h1></header>
+  <header slot="bandeau" class="pb-6"><p class="mb-1 text-xs font-semibold uppercase tracking-wide text-accent-600">Method</p><h1 class="mt-0 text-3xl font-bold text-navy-900 md:text-4xl">How the questions, mocks and fees are built</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>All pages and tools read two files: a bank of practice questions and a parameter file holding the exam format, the fees, the deadlines and the state rules read on {h.read}. No page types a fee or a deadline by hand, so a change in a handbook is made once and every page follows.</p>
     <h2>1. The questions</h2>
