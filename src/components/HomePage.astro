@@ -13,8 +13,7 @@ import { PAGES } from '../lib/guides';
 import { GROUPS_ORDER, groupLabel } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
 import { t } from '../i18n/ui';
-import { LAST_UPDATED, AUTHOR_NAME } from '../data/site-config';
-import { displayDate } from '../lib/format';
+import { AUTHOR_NAME } from '../data/site-config';
 import { domainsOf } from '../lib/engine/exam';
 import { faqSchema, webApplicationSchema, websiteSchema, organizationSchema } from '../lib/seo';
 const lang = 'en';
@@ -77,7 +76,7 @@ const glance = [
   <div data-outil class="mb-4"><Tool tool={{ kind: 'quiz', props: { exam: 'rbt', mode: 'mock' } }} primary={true} seedKey="home" /></div>
   </Fragment>
   <Clamp text={resume} id="clamp-home" lang={lang} class="mb-3" />
-  <p class="mb-8 text-sm text-navy-600">Format, fees and rules checked on <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, 'en-US')}</time> · {AUTHOR_NAME} · <a href={route('method', lang)} class="underline hover:text-navy-900">How questions and mocks are built</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">About this site</a></p>
+  <p class="mb-8 text-sm text-navy-600">Format, fees and rules checked on <time datetime={h.P.retrieved_at}>{h.read}</time> · {AUTHOR_NAME} · <a href={route('method', lang)} class="underline hover:text-navy-900">How questions and mocks are built</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">About this site</a></p>
 
   <div class="prose prose-slate max-w-none">
     <h2>The RBT practice exam and the real exam, side by side</h2>

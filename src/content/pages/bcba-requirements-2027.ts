@@ -2,7 +2,7 @@ import { definePage } from '../../lib/guide-types';
 // Campagne 2027 (2026-11-23): BACB 2027 BCBA Requirements (updated 02/2026) and the 2027 transition guidance
 // (updated 01/2026). Every figure lives in params-2026.json (bcba2027); the 2022 column is the current handbook.
 export default definePage({
-  id: 'bcba-requirements-2027', group: 'bcba', order: 605,
+  id: 'bcba-requirements-2027', group: 'bcba', order: 605, published: '2026-11-23',
   tool: { kind: 'mini:field27', props: { s: 600, c: 0, m: 150 } },
   related: ['bcba-fieldwork-hours', 'bcba-exam', 'rbt-renewal', 'bcba-practice-test'],
   sources: ['bcba_2027', 'bacb_changes', 'bcba_handbook'],

@@ -1,14 +1,14 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { LAST_UPDATED, AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 import { organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
-import { displayDate } from '../../lib/format';
 import { PAGES } from '../../lib/guides';
 import { helpers } from '../../lib/helpers';
 const lang = 'en';
 const h = helpers(lang);
-const n = PAGES.length + 1;
+// Content pages + home, about and method (the sitemap count).
+const n = PAGES.length + 3;
 ---
 <PageLayout title="Radif Partners, publisher of Behavior Tech Exam: who we are" description="Who publishes Behavior Tech Exam, how its practice questions, cost calculators and state rules are written and checked, and what the site will never sell." lang={lang} jsonLd={[organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
   <header slot="bandeau" class="pb-6"><p class="mb-1 text-xs font-semibold uppercase tracking-wide text-accent-600">About</p><h1 class="mt-0 text-3xl font-bold text-navy-900 md:text-4xl">Who is behind {SITE_NAMES[lang]}</h1></header>
@@ -24,7 +24,7 @@ const n = PAGES.length + 1;
     <h2>How the site is funded</h2>
     <p>Nothing is sold here: no course, no study guide, no flash cards and no referral fee. If advertising appears one day, it will stay out of the quizzes and will never see your answers, which do not leave your browser.</p>
     <h2>Report a mistake</h2>
-    <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the fee or the first words of the question. The <a href={route('editorial', lang)}>editorial policy</a> says how corrections are made and dated. The site has {n} pages.</p>
-    <p class="text-sm text-navy-600">Rules and fees last checked on <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, 'en-US')}</time>.</p>
+    <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and name the task code of the question (A.1 to F.10) or the fee line and the state you think is wrong. We reread the board document, fix the page and record the date of the fix, as set out in the <a href={route('editorial', lang)}>editorial policy</a>. The site has {n} pages.</p>
+    <p class="text-sm text-navy-600">Rules and fees last checked on <time datetime={h.P.retrieved_at}>{h.read}</time>.</p>
   </div>
 </PageLayout>

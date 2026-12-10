@@ -26,7 +26,7 @@ const path = route(page.id, lang);
 const h = helpers(lang, !process.env.LAX);
 const faqs = T.faqs(h);
 const parts = T.body(h).split(/<!--tool:([a-z0-9:-]+)(?:\|(\{.*?\}))?-->/);
-const jsonLd = [articleSchema({ title: T.h1, description: T.description, path, lang }), webPageSchema({ name: T.h1, description: T.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: T.nav, path }])];
+const jsonLd = [articleSchema({ title: T.h1, description: T.description, path, lang, published: page.published }), webPageSchema({ name: T.h1, description: T.description, path, lang, published: page.published }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: T.nav, path }])];
 if (page.tool) jsonLd.push(webApplicationSchema({ name: T.h1, description: T.description, path, lang }));
 if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
 const cardOf = (id: string) => pageById(id)?.en.card ?? (id === 'home' ? 'The free 75-question mock in the published format, with the domain weights of the 3rd edition outline.' : '');

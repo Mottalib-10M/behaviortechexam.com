@@ -10,7 +10,10 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+// Date of the last real change, taken from git before each build (MASTERFACTORY IV.8.2).
+export { date as LAST_UPDATED } from './date-maj.json';
+/** First publication of the site: datePublished of pages that do not set their own `published`. */
+export const SITE_PUBLISHED = '2026-11-13';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of free practice exams and cost calculators for the behavior technician certification exam, written from the public exam plan of the BACB (Behavior Analyst Certification Board)"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the public documents of the Behavior Analyst Certification Board, the RBT Handbook, the Test Content Outline (3rd ed.), the 40-hour training requirements and the competency assessment packet, then writes its own practice questions, one per task of the outline, with an explanation and the task code. Mock exams follow the published count of 75 scored questions, the 90-minute limit and the six domain weights. Every fee, deadline and state rule links to the BACB page or the state board page it was read on, with the date. Radif Partners is not the BACB, Pearson VUE, a training provider or an employer, and it sells nothing."};

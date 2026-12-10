@@ -34,6 +34,8 @@ export interface PageDef {
   sources: string[];
   /** Page about applying, paying or scheduling: the "independent, not the board" line after the introduction. */
   demarche?: boolean;
+  /** First publication (YYYY-MM-DD) when the page came after the launch; default SITE_PUBLISHED. */
+  published?: string;
   /** Reading page (Article with the date at the top) rather than a tool page. */
   en: PageText;
 }
