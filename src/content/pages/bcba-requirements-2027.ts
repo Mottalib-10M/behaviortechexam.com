@@ -5,7 +5,7 @@ export default definePage({
   id: 'bcba-requirements-2027', group: 'bcba', order: 605, published: '2026-11-23',
   tool: { kind: 'mini:field27', props: { s: 600, c: 0, m: 150 } },
   related: ['bcba-fieldwork-hours', 'bcba-exam', 'rbt-renewal', 'bcba-practice-test'],
-  sources: ['bcba_2027', 'bacb_changes', 'bcba_handbook'],
+  sources: ['bcba_2027', 'bacb_changes', 'bcba_handbook', 'bacb_fieldwork'],
   en: {
     slug: 'bcba-requirements-2027', nav: 'BCBA requirements 2027', card: 'Two pathways instead of four from January 1, 2027, 160 fieldwork hours a month, new supervision and coursework rules: what changes.',
     title: 'BCBA Requirements 2027: Pathways, Fieldwork, Coursework',
@@ -20,6 +20,7 @@ export default definePage({
       const Y = h.P.bcba2027, B = h.X('bcba');
       return [
         { q: 'Do my fieldwork hours from before 2027 still count?', a: `Yes, if they meet the rules in force when you apply. Hours logged at ${B.monthMaxHours} a month or less fit both sets of rules, and concentrated hours supervised at 10% also meet the ${h.pc(Y.supervisionShareConcentrated, 1)} threshold of 2027. The board advises candidates unsure of their date to keep both monthly forms and track observation minutes as well as contacts.` },
+        { q: 'Which BACB forms do I use for 2027 fieldwork?', a: 'The 2027 Monthly and Final Fieldwork Verification Forms, version 06/2026, on the board\'s fieldwork page, one per supervisor, in an individual or an organization version. Each monthly form is signed by the last day of the following month and kept for at least 7 years by the trainee and the supervisor; the forms go to the board only if it asks for them, for example in an audit.' },
         { q: 'Can I still apply for the BCBA through pathway 4 in 2027?', a: 'No. The board discontinues pathways 3 and 4 on January 1, 2027: an application under either must be submitted, with every requirement met, before that date. From 2027 only pathway 1, an accredited or recognized program, and pathway 2, a master\'s degree plus behavior-analytic coursework, remain, and the board plans to remove pathway 2 in 2032.' },
         { q: 'How many continuing education units does a BCBA need from 2027?', a: `${Y.ceus} continuing education units in each ${Y.cycleYears}-year recertification cycle, including ${Y.ceusEthics} in ethics and, for those who supervise, ${Y.ceusSupervision} in supervision. Since March 2025, ethics units may also cover cultural and contextual responsiveness, as long as most of the event is about it. Recertification is still applied for every two years.` },
       ];
@@ -38,6 +39,13 @@ ${h.table(['', '2022 rules (apply by December 31, 2026)', '2027 rules (apply fro
   ['Unrestricted activities', `at least ${h.pc(B.unrestrictedShare)}`, `at least ${h.pc(Y.unrestrictedShare)}`],
 ], 'BACB, BCBA Handbook and 2027 BCBA Requirements; the transition guidance compares both.', ['l', 'l', 'l'])}
 <p>Concentrated hours supervised at ${h.pc(Y.supervisionShareConcentrated, 1)} under the 2027 rules do not count as concentrated under the 2022 rules, and a month above ${B.monthMaxHours} hours must be cut back to ${B.monthMaxHours} for a 2022 application. All qualifying hours must still fall within five years. The ${h.a('bcba-fieldwork-hours', 'fieldwork hours page')} plans the months at the current ceiling.</p>
+<h2>BACB 2027 forms for fieldwork</h2>
+<p>The board has published separate ${h.src('bacb_fieldwork', '2027 fieldwork verification forms')} (version 06/2026), next to the current forms that still serve 2022 applications. The 2027 forms follow the 2027 rules, for an application submitted from January 1, 2027; a trainee unsure of the date keeps both versions.</p>
+${h.table(['2027 form', 'What it records', 'Deadline and keeping'], [
+  ['Monthly Fieldwork Verification Form, individual or organization', 'Independent hours, supervised hours, the minutes of observation included, the total and the share supervised, for one month and one supervisor', 'Signed by the last day of the month after the month of supervision; both parties keep a copy at least 7 years'],
+  ['Final Fieldwork Verification Form, individual or organization', 'Totals per supervisor from the monthly forms, supervised and concentrated fieldwork in separate columns, actual hours', 'Signed by the supervisor with the start and end month of the fieldwork; both parties keep a copy at least 7 years'],
+], 'BACB, 2027 Monthly and Final Fieldwork Verification Forms, version 06/2026. Neither form is sent to the board unless it asks for it.', ['l', 'l', 'l'])}
+<p>The board warns that an incomplete monthly form costs the hours of that month, so the form matters as much as the ${Y.monthMaxHours}-hour ceiling. The final form asks for the actual concentrated hours, without any multiplier, and the supervisor attests to having been qualified for the whole period.</p>
 <h2>The two pathways that remain</h2>
 <p>Pathway 1 asks for a master's degree earned while the program was accredited by the Association of Professional Behavior Analysts (APBA), or a master's or doctoral degree earned in 2015 or later from a program accredited or recognized by the Association for Behavior Analysis International (ABAI). Pathway 2 asks for a master's degree or higher in any field, not earned in less than one calendar year, plus coursework from a program with a registered pathway 2 contact, completed within 10 years of the application.</p>
 ${h.table(['Coursework area, pathway 2', 'Hours from 2027'], [

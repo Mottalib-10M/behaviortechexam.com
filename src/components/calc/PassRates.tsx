@@ -23,7 +23,7 @@ export default function PassRates({ minN: m0 = 500, idPrefix = 'pr', secondary =
           <SelectField id={`${idPrefix}-min`} label="Providers with at least" value={minN} onChange={setMinN} options={[10, 100, 500, 1000, 5000].map((k) => ({ value: String(k), label: `${n0(k)} first-time candidates` }))} />
           <SelectField id={`${idPrefix}-sort`} label="Sort by" value={sort} onChange={setSort} options={[{ value: 'n', label: 'Number of candidates' }, { value: 'rate', label: 'Pass rate' }, { value: 'name', label: 'Name' }]} />
         </form>
-        <div className="mt-4 max-h-[28rem] overflow-auto"><table className="journal w-full text-sm">
+        <div className="mt-4 max-h-[28rem] overflow-auto"><table className="journal w-full bg-white text-sm">
           <thead><tr><th scope="col" className="px-3 py-2 text-left">Training provider</th><th scope="col" className="px-3 py-2 text-right">Pass rate</th><th scope="col" className="px-3 py-2 text-right">Candidates</th></tr></thead>
           <tbody>{rows.map((r) => <tr key={r.name}><td className="border-b border-navy-100 px-3 py-2">{r.name}</td><td className="tabular-nums border-b border-navy-100 px-3 py-2 text-right">{n0(r.rate, 1)}%</td><td className="tabular-nums border-b border-navy-100 px-3 py-2 text-right">{n0(r.n)}</td></tr>)}</tbody>
         </table></div>

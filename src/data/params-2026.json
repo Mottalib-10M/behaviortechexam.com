@@ -77,6 +77,12 @@
     "en": "BACB, 2027 BCBA Requirements (updated 02/2026): two pathways, fieldwork, continuing education from January 1, 2027"
    }
   },
+  "bacb_fieldwork": {
+   "url": "https://www.bacb.com/fieldwork/",
+   "label": {
+    "en": "BACB, Fieldwork resources: 2027 Monthly and Final Fieldwork Verification Forms (version 06/2026)"
+   }
+  },
   "bacb_changes": {
    "url": "https://www.bacb.com/upcoming-changes/",
    "label": {

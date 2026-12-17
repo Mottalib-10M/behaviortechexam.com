@@ -43,7 +43,7 @@ export default function Bank({ exam, domain: d0, initial, total, idPrefix = 'b' 
                 <details className="rounded-lg border border-navy-200 bg-white" open={open}>
                   <summary className="cursor-pointer px-4 py-3 font-medium text-navy-900"><span className="tabular-nums mr-2 text-navy-600">{i + 1}.</span>{q.q}</summary>
                   <div className="px-4 pb-4 text-sm text-navy-800">
-                    <ul className="mb-2 space-y-1">{q.options.map((o, j) => <li key={j} className={j === q.answer ? 'font-semibold text-green-800' : 'text-navy-700'}>{'ABCD'[j]}. {o}{j === q.answer ? ' (answer)' : ''}</li>)}</ul>
+                    <ul className="mb-2 space-y-1 bg-white">{q.options.map((o, j) => <li key={j} className={j === q.answer ? 'font-semibold text-green-800' : 'text-navy-700'}>{'ABCD'[j]}. {o}{j === q.answer ? ' (answer)' : ''}</li>)}</ul>
                     <p>{q.explain}</p>
                     <p className="mt-1 text-xs text-navy-600">Outline task {q.ref}</p>
                   </div>
